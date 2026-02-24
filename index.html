@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Путь к успеху</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Для GitHub Pages локально SDK Яндекса может быть недоступен —
+       sdk.js умеет работать в "заглушке" без падений. -->
+  <script src="sdk.js"></script>
+
+  <div id="app" class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">💼</div>
+        <div class="titlewrap">
+          <div class="title">Путь к успеху</div>
+          <div class="subtitle" id="levelLabel">Уровень 1 • Простая одежда</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn chip" id="btnDaily" title="Ежедневная награда">
+          🎁 <span id="dailyStatus">Daily</span>
+        </button>
+        <button class="btn chip" id="btnFullscreen" title="Во весь экран">⛶</button>
+        <button class="btn chip" id="btnSound" title="Звук">🔊</button>
+        <button class="btn chip" id="btnMusic" title="Музыка">🎵</button>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="coins">
+        <div class="coins-label">Монеты успеха</div>
+        <div class="coins-value" id="coinsValue">0</div>
+        <div class="coins-sub" id="incomeLine">Доход: +0/сек • Клик: +1</div>
+      </div>
+
+      <button class="btn primary" id="btnUpgrades">Улучшения</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="bg" id="bg"></div>
+
+      <div class="character-wrap" id="characterWrap" aria-label="Персонаж">
+        <div class="click-hint" id="clickHint">Кликайте по персонажу</div>
+        <div class="character pulse" id="character" role="button" tabindex="0"></div>
+        <div class="spark-layer" id="sparkLayer"></div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-top">
+          <div class="progress-text" id="progressText">0% до следующего уровня</div>
+          <div class="progress-need" id="progressNeed">0 / 100</div>
+        </div>
+        <div class="bar">
+          <div class="bar-fill" id="barFill"></div>
+          <div class="bar-glow"></div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="mini-card">
+          <div class="mini-title">Бонус x2</div>
+          <div class="mini-value" id="boostTimer">нет</div>
+          <button class="btn small" id="btnRewarded">Смотреть рекламу</button>
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-title">Оффлайн доход</div>
+          <div class="mini-value" id="offlineLine">0</div>
+          <button class="btn small" id="btnClaimOffline">Забрать</button>
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-title">Достижения</div>
+          <div class="mini-value" id="achLine">0/0</div>
+          <button class="btn small" id="btnAchievements">Открыть</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модалка -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal">
+        <div class="modal-head">
+          <div class="modal-title" id="modalTitle">Улучшения</div>
+          <button class="btn chip" id="btnCloseModal">✕</button>
+        </div>
+
+        <div class="modal-body" id="modalBody">
+          <!-- контент динамический -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Тосты -->
+    <div class="toasts" id="toasts"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
